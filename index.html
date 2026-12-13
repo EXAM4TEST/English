@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學測英文十年真題解析與模擬考中心（106–115）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="brand-badge">GSAT 10Y</span>
+        <div>
+          <div class="brand-title">學測英文備考實驗室</div>
+          <div class="brand-sub">106–115 學年度大考中心真題 × 高頻考點分析</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主要導覽">
+        <button class="nav-btn active" data-view="overview">總覽儀表板</button>
+        <button class="nav-btn" data-view="exam">模擬考場</button>
+        <button class="nav-btn" data-view="analysis">高頻文法與片語</button>
+        <button class="nav-btn" data-view="lexicon">單字・同義與易錯詞庫</button>
+        <button class="nav-btn" data-view="mistakes">錯題本 <span class="pill-count" id="mistakeBadge">0</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" title="切換日／夜間模式" aria-label="切換深淺色模式">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: OVERVIEW -->
+    <section id="view-overview" class="view active">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="eyebrow">106–115 學年度大考中心正式試題全收錄</div>
+          <h1>近十年學測英文高頻考點分析與線上模擬考系統</h1>
+          <p>完整收錄 10 年正式試卷、官方選擇題解答與非選擇題評分原則，系統化統計高頻文法觀念、句型、片語與核心單字，並整理同義字辨析與大考中心閱卷點名易錯字彙。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="quickStartLatest">立即應考：115 學年度全真模擬</button>
+            <button class="btn btn-secondary" id="quickStartMixed">隨機高頻精選 25 題特訓</button>
+            <button class="btn btn-ghost" data-jump="analysis">瀏覽十年高頻考點</button>
+          </div>
+        </div>
+        <div class="hero-stats" id="heroStatsGrid"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>10 年高頻命題結構對照</h2>
+            <span class="tag">99 課綱 vs. 108 課綱</span>
+          </div>
+          <div class="curriculum-compare">
+            <div class="curr-box">
+              <div class="curr-title">111–115 學年度（108 課綱新制）</div>
+              <ul>
+                <li><strong>詞彙題：</strong>10 題（10 分）</li>
+                <li><strong>綜合測驗：</strong>2 篇 10 題（10 分）</li>
+                <li><strong>文意選填：</strong>1 篇 10 題（10 分）</li>
+                <li><strong>篇章結構：</strong>1 篇 4 題（8 分）</li>
+                <li><strong>閱讀測驗：</strong>3 篇 12 題（24 分）</li>
+                <li><strong>混合題：</strong>1 題組（10 分，含多選／填充／簡答）</li>
+                <li><strong>非選擇題：</strong>中譯英 8 分＋英文作文 20 分</li>
+              </ul>
+            </div>
+            <div class="curr-box muted">
+              <div class="curr-title">106–110 學年度（99 課綱舊制）</div>
+              <ul>
+                <li><strong>詞彙題：</strong>15 題（15 分）</li>
+                <li><strong>綜合測驗：</strong>3 篇 15 題（15 分）</li>
+                <li><strong>文意選填：</strong>1 篇 10 題（10 分）</li>
+                <li><strong>篇章結構：</strong>無（早期於指考命題）</li>
+                <li><strong>閱讀測驗：</strong>4 篇 16 題（32 分）</li>
+                <li><strong>混合題：</strong>無</li>
+                <li><strong>非選擇題：</strong>中譯英 8 分＋英文作文 20 分</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>近十年語料高頻熱點排行</h2>
+            <span class="tag">實測出現年數／次數</span>
+          </div>
+          <div id="freqChartBox" class="freq-bars"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>歷屆模擬考作答紀錄 & 快速選卷</h2>
+          <span class="tag">點擊年份直接進入考場</span>
+        </div>
+        <div class="year-grid" id="yearQuickGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MOCK EXAM -->
+    <section id="view-exam" class="view">
+      <div class="exam-toolbar">
+        <div class="exam-controls-left">
+          <label class="select-wrap">
+            <span>選擇試卷</span>
+            <select id="examYearSelect"></select>
+          </label>
+          <div class="mode-switch" role="group" aria-label="作答模式">
+            <button class="mode-btn active" data-mode="exam">全真模擬（交卷後看解析）</button>
+            <button class="mode-btn" data-mode="practice">逐題練習（即時顯示正誤）</button>
+          </div>
+        </div>
+        <div class="exam-controls-right">
+          <div class="timer-box" id="timerDisplay" title="考試時間 100 分鐘">
+            <span class="timer-dot"></span>
+            <span id="timerText">100:00</span>
+            <button class="mini-btn" id="timerToggleBtn">暫停</button>
+            <button class="mini-btn" id="timerResetBtn">重設</button>
+          </div>
+          <button class="btn btn-primary" id="submitExamBtn">交卷批改</button>
+          <button class="btn btn-ghost hidden" id="retakeExamBtn">重新作答</button>
+        </div>
+      </div>
+
+      <div id="examResultBanner" class="result-banner hidden"></div>
+
+      <div class="exam-layout">
+        <div class="exam-paper" id="examPaper"></div>
+        <aside class="answer-sheet" id="answerSheet">
+          <div class="sheet-sticky">
+            <div class="sheet-title">
+              <span>作答進度與答題卡</span>
+              <span id="answeredCount">0 / 0</span>
+            </div>
+            <div class="section-jumps" id="sectionJumps"></div>
+            <div class="sheet-grid" id="sheetGrid"></div>
+            <div class="sheet-legend">
+              <span><i class="dot done"></i> 已答</span>
+              <span><i class="dot flagged"></i> 標記</span>
+              <span><i class="dot correct"></i> 答對</span>
+              <span><i class="dot wrong"></i> 答錯</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FREQUENCY & GRAMMAR ANALYSIS -->
+    <section id="view-analysis" class="view">
+      <div class="section-banner">
+        <div>
+          <h2>近十年高頻文法觀念、句型與片語深度分析</h2>
+          <p>彙整 106–115 學年度 125 題綜合測驗、100 題文意選填、21 題篇章結構及大考中心官方閱卷評分報告。</p>
+        </div>
+        <div class="search-box">
+          <input type="search" id="analysisSearch" placeholder="搜尋文法、句型、片語或年份（如 114、分詞、despite）..." />
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab active" data-atab="grammar">7 大高頻文法觀念</button>
+        <button class="subtab" data-atab="patterns">10 大核心必備句型</button>
+        <button class="subtab" data-atab="phrases">28 個高頻片語統計</button>
+      </div>
+
+      <div id="analysisContent"></div>
+    </section>
+
+    <!-- VIEW 4: LEXICON, SYNONYMS & CONFUSABLES -->
+    <section id="view-lexicon" class="view">
+      <div class="section-banner">
+        <div>
+          <h2>高頻單字、同義字彙群組與易錯字對照表</h2>
+          <p>收錄歷年跨屆重複命題核心詞、十年文本高頻字、10 組同義詞語意辨析與大考中心閱卷報告點名常錯字。</p>
+        </div>
+        <div class="lexicon-tools">
+          <input type="search" id="lexiconSearch" placeholder="搜尋單字或中文釋義..." />
+          <label class="toggle-chip">
+            <input type="checkbox" id="blindModeToggle" />
+            <span>遮蔽中文自我測驗</span>
+          </label>
+          <button class="btn btn-primary btn-sm" id="startVocabQuizBtn">詞彙閃卡抽考</button>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab active" data-ltab="repeated">歷年重複命題字彙 (28)</button>
+        <button class="subtab" data-ltab="highfreq">十年高頻核心字彙 (20)</button>
+        <button class="subtab" data-ltab="synonyms">同義字彙辨析 (10 組)</button>
+        <button class="subtab" data-ltab="confusable">易混淆與拼錯字地雷 (10 組)</button>
+      </div>
+
+      <div id="lexiconQuizModal" class="quiz-drawer hidden"></div>
+      <div id="lexiconContent"></div>
+    </section>
+
+    <!-- VIEW 5: MISTAKE NOTEBOOK -->
+    <section id="view-mistakes" class="view">
+      <div class="section-banner">
+        <div>
+          <h2>個人錯題本與複習清單</h2>
+          <p>模擬考交卷或練習模式答錯的題目會自動收錄於此（儲存於瀏覽器本機），可針對弱點反覆刷題。</p>
+        </div>
+        <div class="mistake-actions">
+          <button class="btn btn-secondary" id="practiceMistakesBtn">開啟錯題重練</button>
+          <button class="btn btn-ghost" id="clearMistakesBtn">清空錯題本</button>
+        </div>
+      </div>
+      <div id="mistakesContent"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>資料來源：財團法人大學入學考試中心基金會（CEEC）106–115 學年度學科能力測驗英文考科正式試題與評分原則。</div>
+  </footer>
+
+  <script src="data/exams-data.js"></script>
+  <script src="data/analysis-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
